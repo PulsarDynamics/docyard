@@ -5,6 +5,8 @@ export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 build-rust:
 	cargo build --release --manifest-path crates/builder/Cargo.toml
 	mkdir -p bin
+	# Replace, not overwrite: macOS kills a signed binary that is rewritten in place.
+	rm -f bin/docyard-builder
 	cp crates/builder/target/release/docyard-builder bin/docyard-builder
 
 # The Studio UI lives in the pulsar-hub repository (products/docyard); build-web builds it from there.
