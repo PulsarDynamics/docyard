@@ -16,7 +16,11 @@ services:
       retries: 10
 
   docyard:
-    build: .
+    build:
+      context: .
+      # The UI is built from pulsar-hub (products/<id>).
+      additional_contexts:
+        hub: ../pulsar-hub
     depends_on:
       postgres:
         condition: service_healthy
