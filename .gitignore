@@ -1,0 +1,10 @@
+bin/
+data/
+.env
+*.log
+crates/builder/target/
+web/node_modules/
+web/**/node_modules/
+web/**/dist/
+internal/webembed/dist/*
+!internal/webembed/dist/.gitkeep

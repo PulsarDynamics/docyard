@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: docyard
+      POSTGRES_PASSWORD: docyard_dev_password
+      POSTGRES_DB: docyard
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docyard -d docyard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  docyard:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DOCYARD_PORT: "8090"
+      DOCYARD_BASE_URL: "http://localhost:8090"
+      DOCYARD_DATABASE_URL: "postgres://docyard:docyard_dev_password@postgres:5432/docyard?sslmode=disable"
+      DOCYARD_ADMIN_DATABASE_URL: "postgres://docyard:docyard_dev_password@postgres:5432/docyard?sslmode=disable"
+      DOCYARD_COOKIE_SECURE: "false"
+      DOCYARD_DEV_MODE: "true"
+      DOCYARD_DATA_DIR: "/app/data"
+      DOCYARD_BUILDER_BIN: "/usr/local/bin/docyard-builder"
+    volumes:
+      - docdata:/app/data
+    ports:
+      - "8090:8090"
+    command: ["sh", "-c", "docyard migrate && docyard seed && docyard serve"]
+
+volumes:
+  pgdata:
+  docdata:
