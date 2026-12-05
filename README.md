@@ -32,9 +32,9 @@ docker compose up --build
 
 ## Pulsar Hub
 
-The Studio UI now lives in the `pulsar-hub` repository (`products/docyard`): `make build-web-hub`
-builds it from `../pulsar-hub` (or `HUB_REPO=...`) into `internal/webembed/dist`. `web/` is the old
-copy. Published docs pages (`/docs/...`) are rendered by the builder and are not part of it.
+The Studio UI lives in pulsar-hub/products/docyard: `make build-web-hub` (also run by `make build`)
+builds it from `../pulsar-hub` (or `HUB_REPO=...`) into `internal/webembed/dist`, and the Dockerfile
+takes pulsar-hub as the `hub` build context. Published docs pages (`/docs/...`) are rendered by the builder and are not part of it.
 
 With `DOCYARD_HUB_SSO_SECRET` set (the Hub's `HUB_SSO_SECRET`), `POST /v1/auth/hub` signs in the
 person the Hub's gateway vouches for (`X-Pulsar-Hub-Assertion`, see `internal/hubsso`) and starts a

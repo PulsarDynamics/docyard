@@ -7,15 +7,10 @@ build-rust:
 	mkdir -p bin
 	cp crates/builder/target/release/docyard-builder bin/docyard-builder
 
-build-web:
-	pnpm --dir web install --frozen-lockfile || pnpm --dir web install
-	pnpm --dir web typecheck
-	pnpm --dir web build
-	rm -rf internal/webembed/dist/*
-	cp -R web/apps/studio/dist/* internal/webembed/dist/
-
-# The Studio UI now lives in the pulsar-hub repository (products/docyard); web/ is the old copy.
+# The Studio UI lives in the pulsar-hub repository (products/docyard); build-web builds it from there.
 HUB_REPO ?= ../pulsar-hub
+
+build-web: build-web-hub
 
 build-web-hub:
 	cd $(HUB_REPO) && pnpm install --frozen-lockfile
@@ -42,8 +37,6 @@ test-go:
 	go test -race -v ./...
 
 test: test-rust test-go
-	pnpm --dir web typecheck
-	pnpm --dir web build
 
 dev:
 	go run ./cmd/docyard serve

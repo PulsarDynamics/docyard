@@ -1,3 +1,5 @@
+# The Studio UI is built from the pulsar-hub repository (products/docyard) by the GitHub Actions
+# `image` workflow; there is no web job here.
 stages:
   - test
   - build
@@ -7,15 +9,6 @@ test-rust:
   image: rust:1.86-bookworm
   script:
     - cargo test --manifest-path crates/builder/Cargo.toml
-
-test-web:
-  stage: test
-  image: node:22-bookworm
-  script:
-    - corepack enable
-    - pnpm --dir web install --frozen-lockfile || pnpm --dir web install
-    - pnpm --dir web typecheck
-    - pnpm --dir web build
 
 test-go:
   stage: test
