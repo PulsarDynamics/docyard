@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(_){}</script>
+  <title>docyard — Git-native developer documentation compiled in sandboxed Rust</title>
+  <meta name="description" content="Git-native, self-hostable developer documentation platform with a Go control plane, sandboxed Rust MDX &amp; OpenAPI 3.0/3.1 compiler, PostgreSQL 16 RLS search, and llms.txt output.">
+  <meta property="og:title" content="docyard — Developer Documentation Platform">
+  <meta property="og:description" content="Git-native developer documentation compiled in sandboxed Rust.">
+  <meta property="og:image" content="assets/docyard-social-dark.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="docyard home">
+        <img class="brand-img-light" src="assets/docyard-lockup-color.svg" alt="docyard" height="26">
+        <img class="brand-img-dark" src="assets/docyard-lockup-color-dark.svg" alt="docyard" height="26">
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Overview</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="https://github.com/PulsarDynamics/docyard" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span class="theme-state-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-state-dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Go control plane · Rust compiler · PostgreSQL 16 RLS</p>
+        <h1>Git-native docs compiled in sandboxed Rust.</h1>
+        <p class="hero-lead">
+          Docyard treats documentation like production software. Every edit commits to a bare Git repository, builds inside an isolated <code>docyard-builder</code> binary with strict HTML sanitization, and publishes as an immutable static bundle with instant 1-click rollback.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="docs.html">Read the docs</a>
+          <a class="btn btn-secondary" href="#quickstart">Quickstart commands</a>
+        </div>
+        <p class="hero-inline-meta">
+          Outputs: static HTML · OpenAPI 3.0/3.1 · <code>sitemap.xml</code> · <code>llms.txt</code> · <code>llms-full.txt</code> · offline <code>.zip</code>
+        </p>
+      </div>
+    </section>
+
+    <!-- Key Technical Specs Strip -->
+    <section aria-label="Technical specifications">
+      <div class="container">
+        <div class="specs-strip">
+          <div class="spec-cell">
+            <div class="spec-k">Control Plane</div>
+            <div class="spec-v">Go · chi · pgx/v5</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-k">Sandboxed Compiler</div>
+            <div class="spec-v">Rust · pulldown-cmark · ammonia</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-k">Data &amp; Search</div>
+            <div class="spec-v">PostgreSQL 16 · RLS · tsvector</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-k">Auth &amp; Hosting</div>
+            <div class="spec-v">Argon2id · dy_live_ keys · TLS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture / Data-Flow Visualizer -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Execution Pipeline</p>
+          <h2>From Git commit to immutable static delivery</h2>
+          <p>Select any stage below to inspect the real API route, PostgreSQL queue mechanics, sandbox environment, and HTTP headers implemented in the repository.</p>
+        </div>
+
+        <div class="flow-shell">
+          <div class="flow-stages" role="group" aria-label="Pipeline stages">
+            <button class="flow-stage-btn" type="button" data-stage="ingest" aria-pressed="true">
+              <span class="flow-step">STAGE 01</span>
+              <span class="flow-title">Git Commit &amp; Outbox</span>
+            </button>
+            <button class="flow-stage-btn" type="button" data-stage="build" aria-pressed="false">
+              <span class="flow-step">STAGE 02</span>
+              <span class="flow-title">Sandboxed Rust Build</span>
+            </button>
+            <button class="flow-stage-btn" type="button" data-stage="publish" aria-pressed="false">
+              <span class="flow-step">STAGE 03</span>
+              <span class="flow-title">Atomic Publish &amp; Search</span>
+            </button>
+            <button class="flow-stage-btn" type="button" data-stage="deliver" aria-pressed="false">
+              <span class="flow-step">STAGE 04</span>
+              <span class="flow-title">Delivery &amp; TLS</span>
+            </button>
+          </div>
+
+          <div class="flow-detail">
+            <div>
+              <h3 id="flow-detail-title">1. Git Commit &amp; Transactional Outbox</h3>
+              <p id="flow-detail-desc">Studio edits commit directly to a bare Git repository per project. In the same PostgreSQL transaction, Docyard inserts a deployment record and queues a build_deployment job in outbox_jobs.</p>
+              <dl class="flow-kv" id="flow-detail-kv">
+                <dt>Storage</dt>
+                <dd>data/repos/orgs/&lt;org&gt;/projects/&lt;id&gt;.git</dd>
+                <dt>API Route</dt>
+                <dd>POST /v1/projects/{project_id}/editor/commit</dd>
+                <dt>Queue</dt>
+                <dd>FOR UPDATE SKIP LOCKED (750 ms poll)</dd>
+                <dt>Auth</dt>
+                <dd>Argon2id session + X-CSRF-Token or dy_live_ Bearer key</dd>
+              </dl>
+            </div>
+            <div class="code-surface">
+              <div class="code-header">
+                <span id="flow-code-label">internal/jobs/worker.go</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code id="flow-code">SELECT id, organization_id, job_type, payload
+FROM outbox_jobs
+WHERE status = 'pending' AND run_after &lt;= now()
+ORDER BY created_at ASC
+FOR UPDATE SKIP LOCKED
+LIMIT 1;</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2x2 Hairline Capability Grid -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Core Capabilities</p>
+          <h2>Built for teams that ship docs with code</h2>
+          <p>Zero arbitrary JavaScript execution during builds, strict tenant boundaries in SQL, and static outputs that work online or air-gapped.</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-item">
+            <div class="cap-num">01 / COMPILER</div>
+            <h3>Zero-trust MDX &amp; OpenAPI 3.0/3.1</h3>
+            <p>Compiles Callouts, Tabs, CodeGroups, Accordions, Steps, and CardGroups to semantic HTML while stripping <code>import</code>/<code>export</code>, scripts, and event handlers through Ammonia. Resolves circular OpenAPI <code>$ref</code> trees safely.</p>
+            <div class="cap-meta">crates/builder/src/{mdx,openapi,highlight}.rs</div>
+          </article>
+
+          <article class="cap-item">
+            <div class="cap-num">02 / TENANCY &amp; SEARCH</div>
+            <h3>PostgreSQL RLS isolation</h3>
+            <p>Every scoped transaction executes <code>set_config('app.current_org_id', ...)</code> under <code>ENABLE/FORCE ROW LEVEL SECURITY</code>. Full-text search uses <code>tsvector</code> + <code>pg_trgm</code> filtered to the active immutable deployment.</p>
+            <div class="cap-meta">internal/db/tenancy.go · /_docyard/search</div>
+          </article>
+
+          <article class="cap-item">
+            <div class="cap-num">03 / DEPLOYMENTS</div>
+            <h3>Atomic versions, rollback &amp; offline ZIP</h3>
+            <p>Each commit builds into its own artifact directory and flips <code>active_deployment_id</code> inside a single transaction. Roll back to any prior deployment instantly or download a self-contained offline <code>.zip</code> archive.</p>
+            <div class="cap-meta">POST .../rollback · GET .../offline-bundle</div>
+          </article>
+
+          <article class="cap-item">
+            <div class="cap-num">04 / HOSTING &amp; SSO</div>
+            <h3>Custom domains, TLS &amp; Pulsar Hub</h3>
+            <p>Verify hostnames via DNS CNAME/TXT records and expose <code>/_docyard/tls/check</code> for Caddy on-demand TLS. Enable password gates, authenticated portals, or optional <code>X-Pulsar-Hub-Assertion</code> SSO.</p>
+            <div class="cap-meta">internal/domains · internal/hubsso</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-runtime Quickstart Tabs -->
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Quickstart</p>
+          <h2>Run locally or call the API</h2>
+          <p>Switch between local binary setup, Docker Compose, scoped API calls, and project configuration. Hidden panels remain find-in-page searchable in supporting browsers.</p>
+        </div>
+
+        <div class="tabs">
+          <div class="tablist" focusgroup="tablist nomemory" aria-label="Quickstart examples">
+            <button type="button" id="tab-cli" aria-selected="true" focusgroupstart>Local CLI</button>
+            <button type="button" id="tab-docker" aria-selected="false">Docker Compose</button>
+            <button type="button" id="tab-curl" aria-selected="false">REST API (cURL)</button>
+            <button type="button" id="tab-config" aria-selected="false">docyard.json</button>
+          </div>
+
+          <div class="tabpanels">
+            <div role="tabpanel" aria-labelledby="tab-cli" tabindex="0">
+              <div class="tabpanel-inner">
+                <div class="code-surface">
+                  <div class="code-header">
+                    <span>shell — local build &amp; serve</span>
+                    <button class="copy-btn" type="button">Copy</button>
+                  </div>
+                  <pre><code>cp .env.example .env
+make build
+make migrate
+make seed
+./bin/docyard serve
+
+# Studio:    http://localhost:8090
+# Live docs: http://localhost:8090/docs/leyra-docs/
+# Agents:    http://localhost:8090/docs/leyra-docs/llms.txt</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-docker" hidden="until-found">
+              <div class="tabpanel-inner">
+                <div class="code-surface">
+                  <div class="code-header">
+                    <span>shell — docker compose (PostgreSQL 16 + Docyard)</span>
+                    <button class="copy-btn" type="button">Copy</button>
+                  </div>
+                  <pre><code>docker compose up --build
+
+# Boots postgres:16-alpine on host port 5433
+# Runs: docyard migrate &amp;&amp; docyard seed &amp;&amp; docyard serve
+# Serves Studio + docs on http://localhost:8090</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-curl" hidden="until-found">
+              <div class="tabpanel-inner">
+                <div class="code-surface">
+                  <div class="code-header">
+                    <span>shell — commit docs &amp; trigger build</span>
+                    <button class="copy-btn" type="button">Copy</button>
+                  </div>
+                  <pre><code>curl -fsS -X POST "http://localhost:8090/v1/projects/$PROJECT_ID/editor/commit" \
+  -H "Authorization: Bearer dy_live_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "branch": "main",
+    "commit_message": "docs: add quickstart",
+    "deploy": true,
+    "files": [{ "path": "quickstart.mdx", "content": "---\ntitle: Quickstart\n---\n\nReady." }]
+  }'</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-config" hidden="until-found">
+              <div class="tabpanel-inner">
+                <div class="code-surface">
+                  <div class="code-header">
+                    <span>docyard.json — navigation, theme &amp; OpenAPI</span>
+                    <button class="copy-btn" type="button">Copy</button>
+                  </div>
+                  <pre><code>{
+  "name": "Leyra Developer Docs",
+  "description": "Developer documentation, guides, and OpenAPI reference.",
+  "theme": { "primary": "#0F766E", "accent": "#D97706" },
+  "topbarLinks": [{ "label": "Quickstart", "href": "/quickstart/" }],
+  "navigation": [
+    { "group": "Getting Started", "pages": ["index", "quickstart"] }
+  ],
+  "openapi": ["api-reference/openapi.yaml"],
+  "footer": { "text": "Powered by Docyard" }
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Architecture Blueprint + Comparison Table -->
+    <section class="section" id="blueprint">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Artifact Blueprint</p>
+          <h2>Predictable inputs, framework-independent outputs</h2>
+          <p>Every repository compiles into a self-contained static bundle that requires no Node.js runtime to serve.</p>
+        </div>
+
+        <div class="blueprint-grid" style="margin-block-end: 2.5rem;">
+          <div class="bp-box">
+            <h3>Git Repository Inputs</h3>
+            <ul class="bp-list">
+              <li><code>docyard.json</code><span>Navigation, theme, redirects</span></li>
+              <li><code>*.mdx / *.md</code><span>Frontmatter + safe components</span></li>
+              <li><code>openapi.yaml</code><span>OpenAPI 3.0 / 3.1 specs</span></li>
+              <li><code>media/*</code><span>PNG, JPG, WebP, GIF, ICO</span></li>
+            </ul>
+          </div>
+          <div class="blueprint-arrow" aria-hidden="true">→</div>
+          <div class="bp-box">
+            <h3>Immutable Deployment Bundle</h3>
+            <ul class="bp-list">
+              <li><code>index.html</code><span>Pre-rendered HTML, sanitized via Ammonia</span></li>
+              <li><code>api-reference/*/index.html</code><span>Parsed endpoints &amp; schema trees</span></li>
+              <li><code>llms.txt / llms-full.txt</code><span>AI agent documentation manifests</span></li>
+              <li><code>search_chunks.json</code><span>Indexed into PG tsvector + offline fallback</span></li>
+              <li><code>sitemap.xml / manifest.json</code><span>SEO map + SHA-256 FOUC script hash</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+          <table style="--label-2:'Docyard'; --label-3:'Hosted SaaS Docs'; --label-4:'DIY Static Generator';">
+            <caption id="compare-caption">Key tradeoffs vs. common documentation approaches</caption>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Docyard</th>
+                <th>Hosted SaaS Docs</th>
+                <th>DIY Static Generator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Source ownership</th>
+                <td>Bare Git repo + standard MDX/OpenAPI</td>
+                <td>Git sync, proprietary control plane</td>
+                <td>Full Git ownership</td>
+              </tr>
+              <tr>
+                <th>Build isolation</th>
+                <td>Sandboxed Rust binary, stripped env</td>
+                <td>Vendor-managed runners</td>
+                <td>Arbitrary JS/MDX execution</td>
+              </tr>
+              <tr>
+                <th>Private docs &amp; tenancy</th>
+                <td>PG 16 RLS, password &amp; session gates</td>
+                <td>Per-seat enterprise add-on</td>
+                <td>DIY reverse proxy / auth</td>
+              </tr>
+              <tr>
+                <th>Rollback &amp; air-gap</th>
+                <td>Atomic pointer swap + offline <code>.zip</code></td>
+                <td>Platform-bound deployments</td>
+                <td>Manual CI artifact retention</td>
+              </tr>
+              <tr>
+                <th>Operational footprint</th>
+                <td>Go binary + Rust builder + PostgreSQL 16</td>
+                <td>Zero infra (vendor lock-in)</td>
+                <td>Node toolchain + CI/CD scripts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Split -->
+    <section class="section" style="border-block-end: 0;">
+      <div class="container">
+        <div class="cta-split">
+          <div>
+            <p class="eyebrow">Get Started</p>
+            <h2>Build and verify from source</h2>
+            <p>Read the complete environment variable reference, REST API tables, custom domain TLS setup, and local test commands in the documentation.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="docs.html">Open full docs</a>
+              <a class="btn btn-secondary" href="https://github.com/PulsarDynamics/docyard" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="code-surface">
+            <div class="code-header">
+              <span>Makefile — build &amp; test suite</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code># Build Rust compiler, embedded Studio SPA, and Go server
+make build
+
+# Run Rust builder tests and Go race-detector suite
+make test
+
+# Run Rust compiler tests (MDX sanitization &amp; OpenAPI $ref cycles)
+make test-rust
+
+# Run Go test suite with race detector
+make test-go</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>docyard · Git-native developer documentation platform by Pulsar Softwares</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/PulsarDynamics/docyard" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

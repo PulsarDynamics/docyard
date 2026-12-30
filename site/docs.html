@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(_){}</script>
+  <title>Documentation — docyard</title>
+  <meta name="description" content="Complete reference documentation for docyard: mental model, installation, environment variables, docyard.json schema, REST API tables, custom domains &amp; TLS, Pulsar Hub SSO, testing, and error handling.">
+  <meta property="og:title" content="docyard Documentation">
+  <meta property="og:description" content="Configuration, REST API, runtime endpoints, custom domains, and local testing guide for docyard.">
+  <meta property="og:image" content="assets/docyard-social-dark.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="docyard home">
+        <img class="brand-img-light" src="assets/docyard-lockup-color.svg" alt="docyard" height="26">
+        <img class="brand-img-dark" src="assets/docyard-lockup-color-dark.svg" alt="docyard" height="26">
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="docs.html" aria-current="page">Docs</a></li>
+          <li><a href="https://github.com/PulsarDynamics/docyard" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span class="theme-state-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-state-dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="docs-layout">
+      <!-- Sticky Left TOC with Scrollspy -->
+      <aside class="docs-toc-wrap">
+        <div class="docs-toc-title">On this page</div>
+        <nav class="docs-toc" aria-label="On this page">
+          <a href="#mental-model">Mental Model</a>
+          <a href="#installation">Installation</a>
+          <a href="#quickstart">Quickstart</a>
+          <a href="#configuration">Configuration</a>
+          <a href="#api-control-plane">Control Plane API</a>
+          <a href="#api-runtime">Runtime &amp; Docs Routes</a>
+          <a href="#deployment">Deployment &amp; Hub SSO</a>
+          <a href="#testing">Local Dev &amp; Testing</a>
+          <a href="#errors">Error Handling</a>
+          <a href="#source-map">Architecture &amp; Sources</a>
+        </nav>
+      </aside>
+
+      <!-- Main Documentation Article -->
+      <article class="docs-article">
+        <details class="mobile-toc">
+          <summary>Jump to section</summary>
+          <ul>
+            <li><a href="#mental-model">Mental Model</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#quickstart">Quickstart</a></li>
+            <li><a href="#configuration">Configuration</a></li>
+            <li><a href="#api-control-plane">Control Plane API</a></li>
+            <li><a href="#api-runtime">Runtime &amp; Docs Routes</a></li>
+            <li><a href="#deployment">Deployment &amp; Hub SSO</a></li>
+            <li><a href="#testing">Local Dev &amp; Testing</a></li>
+            <li><a href="#errors">Error Handling</a></li>
+            <li><a href="#source-map">Architecture &amp; Sources</a></li>
+          </ul>
+        </details>
+
+        <header class="docs-hero">
+          <p class="eyebrow">Reference Documentation</p>
+          <h1>How to run, configure, and integrate docyard</h1>
+          <p>Everything below is grounded strictly in the live Go control plane (<code>cmd/</code>, <code>internal/</code>), Rust compiler (<code>crates/builder/</code>), and Docker/Makefile configuration.</p>
+        </header>
+
+        <!-- 1. Mental Model -->
+        <section class="docs-section" id="mental-model" tabindex="-1">
+          <h2>Mental Model</h2>
+          <p>Docyard separates authoring, compilation, and delivery into four clear boundaries:</p>
+          <ul>
+            <li><strong>Git-native storage:</strong> Every project owns a bare Git repository at <code>data/repos/orgs/&lt;org_id&gt;/projects/&lt;project_id&gt;.git</code>. Web editor saves create real Git commits before queuing builds.</li>
+            <li><strong>Transactional outbox worker:</strong> Creating a deployment inserts into <code>deployments</code> and <code>outbox_jobs</code> in one PostgreSQL transaction. The worker polls every <code>750 ms</code> using <code>FOR UPDATE SKIP LOCKED</code>.</li>
+            <li><strong>Sandboxed Rust compiler:</strong> <code>docyard-builder</code> compiles MDX (<code>pulldown-cmark</code> + <code>ammonia</code>) and OpenAPI 3.0/3.1 specs with a stripped environment (<code>PATH</code> only, <code>HOME=/nonexistent</code>).</li>
+            <li><strong>Immutable artifact pointers:</strong> Builds land under <code>orgs/&lt;org&gt;/projects/&lt;project&gt;/deployments/&lt;dep_id&gt;</code>. Switching versions or rolling back updates <code>project_versions.active_deployment_id</code> atomically.</li>
+          </ul>
+          <p class="note-line"><strong>Multi-tenancy:</strong> Every scoped SQL transaction sets <code>app.current_org_id</code> and <code>app.actor_type</code> under PostgreSQL 16 <code>ENABLE/FORCE ROW LEVEL SECURITY</code>.</p>
+        </section>
+
+        <!-- 2. Installation -->
+        <section class="docs-section" id="installation" tabindex="-1">
+          <h2>Installation</h2>
+          <p>Building from source requires <strong>Go</strong> (<code>go.mod</code> / <code>Dockerfile</code> uses Go 1.27), <strong>Rust</strong> (Cargo toolchain for <code>crates/builder</code>), <strong>PostgreSQL 16+</strong>, <strong>Git</strong>, and <strong>pnpm</strong> (when rebuilding the Studio SPA from the sibling <code>pulsar-hub</code> repository).</p>
+
+          <div class="code-surface">
+            <div class="code-header">
+              <span>shell — build all targets or individual binaries</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code># Build Rust compiler + Studio SPA (from ../pulsar-hub) + Go binary
+make build
+
+# Or build backend binaries independently (if UI dist is already present)
+make build-rust   # outputs bin/docyard-builder
+make build-go     # outputs bin/docyard
+
+# Override Studio repository location when building web UI
+HUB_REPO=/path/to/pulsar-hub make build-web-hub</code></pre>
+          </div>
+          <p>Note: <code>make build-rust</code> removes <code>bin/docyard-builder</code> before copying the new release binary so macOS does not kill a signed executable rewritten in place.</p>
+        </section>
+
+        <!-- 3. Quickstart -->
+        <section class="docs-section" id="quickstart" tabindex="-1">
+          <h2>Quickstart</h2>
+          <p>CLI subcommands supported by <code>cmd/docyard/main.go</code> are <code>migrate</code>, <code>seed</code>, <code>serve</code>, and <code>worker</code> (defaulting to <code>serve</code> when omitted).</p>
+
+          <div class="code-surface">
+            <div class="code-header">
+              <span>shell — local development startup</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>cp .env.example .env
+make build
+make migrate
+make seed
+./bin/docyard serve</code></pre>
+          </div>
+
+          <ul>
+            <li><strong>Studio login (seeded):</strong> <code>admin@leyra.pulsarsoftwares.com</code> / <code>docyard-demo</code></li>
+            <li><strong>Published sample docs:</strong> <code>http://localhost:8090/docs/leyra-docs/</code></li>
+            <li><strong>AI agent manifest:</strong> <code>http://localhost:8090/docs/leyra-docs/llms.txt</code></li>
+            <li><strong>Health checks:</strong> <code>GET /healthz</code> and <code>GET /readyz</code> (pings PostgreSQL)</li>
+          </ul>
+        </section>
+
+        <!-- 4. Configuration Reference -->
+        <section class="docs-section" id="configuration" tabindex="-1">
+          <h2>Configuration Reference</h2>
+          <h3>Environment Variables (<code>internal/config/config.go</code>)</h3>
+          <div tabindex="0" role="region" aria-labelledby="env-caption" class="table-wrapper">
+            <table style="--label-2:'Default'; --label-3:'Description';">
+              <caption id="env-caption">Server &amp; runtime environment variables</caption>
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Default</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th><code>DOCYARD_PORT</code></th><td><code>8090</code></td><td>HTTP listen port for control plane, Studio SPA, and docs router.</td></tr>
+                <tr><th><code>DOCYARD_BASE_URL</code></th><td><code>http://localhost:8090</code></td><td>Canonical base URL passed to <code>docyard-builder --site-url</code>.</td></tr>
+                <tr><th><code>DOCYARD_DATABASE_URL</code></th><td><code>postgres://docyard_app:...</code></td><td>Application PostgreSQL connection string (subject to RLS).</td></tr>
+                <tr><th><code>DOCYARD_ADMIN_DATABASE_URL</code></th><td><code>postgres://.../docyard</code></td><td>Privileged PostgreSQL URL used by <code>docyard migrate</code>.</td></tr>
+                <tr><th><code>DOCYARD_DATA_DIR</code></th><td><code>./data</code></td><td>Root directory for bare Git repos (<code>repos/</code>) and immutable artifacts (<code>artifacts/</code>).</td></tr>
+                <tr><th><code>DOCYARD_BUILDER_BIN</code></th><td><code>./bin/docyard-builder</code></td><td>Path to the compiled Rust builder executable.</td></tr>
+                <tr><th><code>DOCYARD_COOKIE_SECURE</code></th><td><code>false</code></td><td>Set <code>true</code> behind HTTPS to mark session and portal cookies Secure.</td></tr>
+                <tr><th><code>DOCYARD_DEV_MODE</code></th><td><code>true</code></td><td>Allows <code>simulate_dns: true</code> during custom domain verification in dev.</td></tr>
+                <tr><th><code>DOCYARD_BUILD_TIMEOUT_SECONDS</code></th><td><code>60</code></td><td>Per-build subprocess timeout enforced by <code>internal/builder/runner.go</code>.</td></tr>
+                <tr><th><code>DISABLE_SIGNUP</code></th><td><em>empty</em></td><td>Set <code>true</code> to lock <code>POST /v1/auth/register</code> after creating the first admin.</td></tr>
+                <tr><th><code>DOCYARD_HUB_SSO_SECRET</code></th><td><em>empty</em></td><td>Enables <code>POST /v1/auth/hub</code>; empty returns <code>404</code>.</td></tr>
+                <tr><th><code>DOCYARD_HUB_ORG_SLUG</code></th><td><em>empty</em></td><td>Target org slug for new Hub SSO users (empty uses the sole org).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Project Config (<code>docyard.json</code>)</h3>
+          <p>Loaded by <code>crates/builder/src/config.rs</code> (also supports legacy <code>pulsar.docs.json</code> fallback). If omitted, Markdown/MDX files are auto-discovered with <code>index</code> placed first.</p>
+          <div tabindex="0" role="region" aria-labelledby="cfg-caption" class="table-wrapper">
+            <table style="--label-2:'Type'; --label-3:'Default / Notes';">
+              <caption id="cfg-caption">docyard.json fields</caption>
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>Type</th>
+                  <th>Default / Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th><code>name</code></th><td><code>string</code></td><td><code>"Developer Documentation"</code></td></tr>
+                <tr><th><code>description</code></th><td><code>string</code></td><td>Site metadata and <code>llms.txt</code> summary.</td></tr>
+                <tr><th><code>logo</code></th><td><code>string</code></td><td>Optional logo asset path override.</td></tr>
+                <tr><th><code>theme</code></th><td><code>object</code></td><td><code>primary</code> (<code>#0F766E</code>), <code>accent</code> (<code>#D97706</code>), <code>fontSans</code> (IBM Plex Sans), <code>fontMono</code> (JetBrains Mono). Hex-validated.</td></tr>
+                <tr><th><code>topbarLinks</code></th><td><code>NavLink[]</code></td><td>Array of <code>{ "label", "href" }</code> header links.</td></tr>
+                <tr><th><code>topbarCta</code></th><td><code>NavLink</code></td><td>Optional highlighted header action link.</td></tr>
+                <tr><th><code>navigation</code></th><td><code>NavGroup[]</code></td><td>Ordered <code>{ "group", "pages": [] }</code> sidebar groups.</td></tr>
+                <tr><th><code>openapi</code></th><td><code>string[]</code></td><td>Paths to OpenAPI 3.0/3.1 YAML or JSON specs relative to repo root.</td></tr>
+                <tr><th><code>redirects</code></th><td><code>RedirectRule[]</code></td><td>Array of <code>{ "source", "destination" }</code> rules.</td></tr>
+                <tr><th><code>footer</code></th><td><code>object</code></td><td><code>{ "text": "", "links": [] }</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Built-in MDX Components &amp; CLI Flags</h3>
+          <p><code>docyard-builder</code> supports two subcommands: <code>build --input &lt;dir&gt; --output &lt;dir&gt; --site-url &lt;url&gt; [--branding-json &lt;json&gt;]</code> and <code>preview</code> (reads <code>{ "markdown", "path" }</code> from stdin JSON).</p>
+          <p>Safe declarative components compiled in <code>crates/builder/src/mdx.rs</code>: <code>&lt;Callout&gt;</code>, <code>&lt;Note&gt;</code>, <code>&lt;Tabs&gt;</code> / <code>&lt;Tab&gt;</code> (<code>hidden="until-found"</code>), <code>&lt;CodeGroup&gt;</code>, <code>&lt;AccordionGroup&gt;</code> / <code>&lt;Accordion&gt;</code> (<code>&lt;details&gt;</code>), <code>&lt;Steps&gt;</code> / <code>&lt;Step&gt;</code>, and <code>&lt;CardGroup&gt;</code> / <code>&lt;Card&gt;</code>. Unsafe <code>import</code>/<code>export</code> lines, <code>&lt;script&gt;</code> tags, inline event handlers, and <code>javascript:</code> URIs are stripped and sanitized via Ammonia.</p>
+        </section>
+
+        <!-- 5. Control Plane API -->
+        <section class="docs-section" id="api-control-plane" tabindex="-1">
+          <h2>Control Plane API (<code>/v1</code>)</h2>
+          <p>Protected routes accept either the <code>docyard_session</code> cookie (requiring <code>X-CSRF-Token</code> on non-GET/HEAD/OPTIONS methods) or an API key header <code>Authorization: Bearer dy_live_...</code>. API key scopes include <code>projects:read</code>, <code>projects:write</code>, <code>deployments:write</code>, and <code>analytics:read</code>.</p>
+
+          <div tabindex="0" role="region" aria-labelledby="api-v1-caption" class="table-wrapper">
+            <table style="--label-2:'Path'; --label-3:'Auth / Scope'; --label-4:'Purpose';">
+              <caption id="api-v1-caption">Authenticated &amp; auth endpoints under /v1</caption>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Path</th>
+                  <th>Auth / Scope</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th><code>POST</code></th><td><code>/v1/auth/register</code></td><td>Public (guarded)</td><td>Create org + owner account (disabled if <code>DISABLE_SIGNUP=true</code>).</td></tr>
+                <tr><th><code>POST</code></th><td><code>/v1/auth/login</code></td><td>Public</td><td>Verify Argon2id password and set <code>docyard_session</code>.</td></tr>
+                <tr><th><code>POST</code></th><td><code>/v1/auth/logout</code></td><td>Session</td><td>Delete session row and clear cookie.</td></tr>
+                <tr><th><code>POST</code></th><td><code>/v1/auth/hub</code></td><td>Hub assertion</td><td>Sign in via <code>X-Pulsar-Hub-Assertion</code> when secret is set.</td></tr>
+                <tr><th><code>GET</code></th><td><code>/v1/auth/me</code></td><td>Session / Key</td><td>Return current user, organization, role, and CSRF token.</td></tr>
+                <tr><th><code>GET/POST/DEL</code></th><td><code>/v1/api-keys[/{key_id}]</code></td><td>admin / owner</td><td>List, create (<code>dy_live_...</code> shown once), or revoke keys.</td></tr>
+                <tr><th><code>GET/POST</code></th><td><code>/v1/projects</code></td><td><code>projects:read/write</code></td><td>List projects or create project + starter Git repo + build.</td></tr>
+                <tr><th><code>GET/PATCH/DEL</code></th><td><code>/v1/projects/{project_id}</code></td><td><code>projects:read/write</code></td><td>Inspect, update visibility/password/branding, or delete (admin).</td></tr>
+                <tr><th><code>GET/POST</code></th><td><code>/v1/projects/{project_id}/versions</code></td><td>Authenticated</td><td>List or create doc versions mapped to Git refs.</td></tr>
+                <tr><th><code>POST</code></th><td><code>/v1/projects/{project_id}/versions/{version_id}/rollback</code></td><td><code>deployments:write</code></td><td>Atomically repoint version to a previous <code>deployment_id</code>.</td></tr>
+                <tr><th><code>GET</code></th><td><code>/v1/projects/{project_id}/tree</code></td><td>Authenticated</td><td>List files in bare Git repo (<code>?ref=</code>).</td></tr>
+                <tr><th><code>GET</code></th><td><code>/v1/projects/{project_id}/files</code></td><td>Authenticated</td><td>Read file contents from Git (<code>?ref=&amp;path=</code>).</td></tr>
+                <tr><th><code>POST</code></th><td><code>/v1/projects/{project_id}/preview</code></td><td>Authenticated</td><td>Compile raw MDX via <code>docyard-builder preview</code>.</td></tr>
+                <tr><th><code>POST</code></th><td><code>/v1/projects/{project_id}/editor/commit</code></td><td><code>projects:write</code></td><td>Commit files to Git and optionally enqueue deployment.</td></tr>
+                <tr><th><code>POST</code></th><td><code>/v1/projects/{project_id}/media</code></td><td><code>projects:write</code></td><td>Multipart upload (max 5 MB: png/jpg/jpeg/webp/gif/ico) to <code>media/</code>.</td></tr>
+                <tr><th><code>GET/POST</code></th><td><code>/v1/projects/{project_id}/deployments</code></td><td>Authenticated / <code>deployments:write</code></td><td>List deployments or queue manual build for branch/SHA.</td></tr>
+                <tr><th><code>GET</code></th><td><code>/v1/deployments/{deployment_id}[/logs]</code></td><td>Authenticated</td><td>Inspect deployment status, page counts, logs, or error summary.</td></tr>
+                <tr><th><code>GET</code></th><td><code>/v1/deployments/{deployment_id}/offline-bundle</code></td><td>Authenticated</td><td>Stream <code>application/zip</code> export for succeeded builds.</td></tr>
+                <tr><th><code>GET/POST/DEL</code></th><td><code>/v1/projects/{project_id}/domains[/{domain_id}]</code></td><td><code>projects:write</code></td><td>Manage custom hostnames and verification tokens.</td></tr>
+                <tr><th><code>POST</code></th><td><code>/v1/projects/{project_id}/domains/{domain_id}/verify</code></td><td><code>projects:write</code></td><td>Verify DNS TXT ownership (supports <code>simulate_dns</code> in dev mode).</td></tr>
+                <tr><th><code>GET</code></th><td><code>/v1/projects/{project_id}/analytics/overview</code></td><td><code>analytics:read</code></td><td>Query aggregated page/search/helpful-vote analytics (<code>?range=</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Runtime & Public Docs Routes -->
+        <section class="docs-section" id="api-runtime" tabindex="-1">
+          <h2>Runtime &amp; Published Docs Routes</h2>
+          <div tabindex="0" role="region" aria-labelledby="runtime-caption" class="table-wrapper">
+            <table style="--label-2:'Path'; --label-3:'Behavior';">
+              <caption id="runtime-caption">Public, portal, and TLS runtime endpoints</caption>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Path</th>
+                  <th>Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th><code>GET</code></th><td><code>/healthz</code> · <code>/readyz</code></td><td>Liveness check (<code>ok</code>) and PostgreSQL readiness ping (<code>ready</code> / <code>503</code>).</td></tr>
+                <tr><th><code>GET</code></th><td><code>/docs/{project_slug}/[v/{version_slug}/]*</code></td><td>Serves active static bundle with CSP header (<code>sha256</code> FOUC script) and visibility check.</td></tr>
+                <tr><th><code>GET</code></th><td><code>/_docyard/search</code></td><td>Full-text <code>tsvector</code> + <code>pg_trgm</code> query (<code>?q=&amp;project=&amp;version=</code>).</td></tr>
+                <tr><th><code>POST</code></th><td><code>/_docyard/analytics/event</code></td><td>Records page views, API endpoint clicks, and helpful votes (<code>202 Accepted</code>).</td></tr>
+                <tr><th><code>GET</code></th><td><code>/_docyard/tls/check?domain=...</code></td><td>Returns <code>200 ok</code> for verified custom domains or <code>403</code> (Caddy on-demand TLS).</td></tr>
+                <tr><th><code>POST</code></th><td><code>/_docyard/portal/unlock</code></td><td>Validates password-protected portal password and sets HMAC-signed <code>dy_portal_&lt;id&gt;</code> cookie.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Deployment, Custom Domains & Pulsar Hub SSO -->
+        <section class="docs-section" id="deployment" tabindex="-1">
+          <h2>Deployment &amp; Pulsar Hub SSO</h2>
+          <h3>Docker Compose &amp; Production Container</h3>
+          <p><code>Dockerfile</code> uses a multi-stage build (<code>rust:1-bookworm</code> → <code>node:22-alpine</code> with <code>hub</code> context → <code>golang:1.27-bookworm</code> CGO-disabled → <code>debian:bookworm-slim</code> running as non-root UID <code>10001</code>).</p>
+          <div class="code-surface">
+            <div class="code-header">
+              <span>shell — docker compose &amp; production image</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code># Local Compose stack (PostgreSQL 16 on :5433, Docyard on :8090)
+docker compose up --build
+
+# Standalone image build passing pulsar-hub build context
+docker build --build-context hub=../pulsar-hub -t docyard:latest .</code></pre>
+          </div>
+
+          <h3>Custom Domains &amp; On-Demand TLS</h3>
+          <ol>
+            <li>Register a hostname via <code>POST /v1/projects/{project_id}/domains</code> to receive a <code>docyard-verify=...</code> TXT token.</li>
+            <li>Point DNS <code>CNAME</code> to your Docyard host and add TXT record <code>_docyard-verify.&lt;hostname&gt;</code>.</li>
+            <li>Call <code>POST .../domains/{domain_id}/verify</code>, then configure Caddy's <code>on_demand_tls</code> ask URL to <code>/_docyard/tls/check</code>.</li>
+          </ol>
+
+          <h3>Pulsar Hub Integration</h3>
+          <p>When <code>DOCYARD_HUB_SSO_SECRET</code> matches the Hub's <code>HUB_SSO_SECRET</code>, <code>POST /v1/auth/hub</code> verifies the signed <code>X-Pulsar-Hub-Assertion</code> header and starts a standard <code>docyard_session</code> cookie with CSRF token. New Hub users receive an unusable password hash (<code>!hub-sso</code>) and join <code>DOCYARD_HUB_ORG_SLUG</code> (or the sole org; on a fresh install the org is created with the first member as <code>owner</code>).</p>
+        </section>
+
+        <!-- 8. Local Dev & Testing -->
+        <section class="docs-section" id="testing" tabindex="-1">
+          <h2>Local Dev &amp; Testing</h2>
+          <div class="code-surface">
+            <div class="code-header">
+              <span>shell — run Rust &amp; Go test suites</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code># Run both suites via Makefile
+make test
+
+# Rust compiler unit tests (MDX sanitization, circular OpenAPI $ref, build outputs)
+make test-rust
+
+# Go tests with race detector (Hub SSO, signup guard, HTTP integration)
+make test-go
+
+# Run a separate worker process when scaling horizontally
+./bin/docyard worker</code></pre>
+          </div>
+          <p>The embedded static Studio UI expects <code>internal/webembed/dist/</code>; run <code>make build-web</code> from the repo with <code>HUB_REPO=../pulsar-hub</code> when updating Studio frontend code (using <code>pnpm</code>).</p>
+        </section>
+
+        <!-- 9. Error Handling -->
+        <section class="docs-section" id="errors" tabindex="-1">
+          <h2>Error Handling</h2>
+          <p>All JSON errors return <code>{ "error": "&lt;message&gt;" }</code>.</p>
+          <div tabindex="0" role="region" aria-labelledby="err-caption" class="table-wrapper">
+            <table style="--label-2:'Meaning'; --label-3:'Common Cause / Action';">
+              <caption id="err-caption">HTTP status codes returned by the API</caption>
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Meaning</th>
+                  <th>Common Cause / Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th><code>400</code></th><td>Bad Request</td><td>Invalid JSON, password &lt; 8 chars, invalid hostname, unsupported media type, or build preview error.</td></tr>
+                <tr><th><code>401</code></th><td>Unauthorized</td><td>Missing/expired session, invalid <code>dy_live_</code> key, missing <code>X-CSRF-Token</code>, or invalid Hub assertion.</td></tr>
+                <tr><th><code>403</code></th><td>Forbidden</td><td>Missing API key scope (e.g. <code>projects:write</code>), non-admin role, or unverified domain on <code>/_docyard/tls/check</code>.</td></tr>
+                <tr><th><code>404</code></th><td>Not Found</td><td>Unknown project/deployment/file, or <code>POST /v1/auth/hub</code> when <code>DOCYARD_HUB_SSO_SECRET</code> is unset.</td></tr>
+                <tr><th><code>409</code></th><td>Conflict</td><td>Duplicate email/slug/domain, or ambiguous Hub org when multiple orgs exist without <code>DOCYARD_HUB_ORG_SLUG</code>.</td></tr>
+                <tr><th><code>422</code></th><td>Unprocessable Entity</td><td>Custom domain TXT DNS verification did not match (returns domain record alongside error).</td></tr>
+                <tr><th><code>500</code></th><td>Internal Server Error</td><td>Database, bare Git operation, or offline ZIP export failure.</td></tr>
+                <tr><th><code>503</code></th><td>Service Unavailable</td><td><code>/readyz</code> database ping failed, or project has not finished its initial docs build yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 10. Architecture & Source Map -->
+        <section class="docs-section" id="source-map" tabindex="-1">
+          <h2>Architecture &amp; Source Map</h2>
+          <div tabindex="0" role="region" aria-labelledby="src-caption" class="table-wrapper">
+            <table style="--label-2:'Responsibility';">
+              <caption id="src-caption">Key repository files and modules</caption>
+              <thead>
+                <tr>
+                  <th>Path</th>
+                  <th>Responsibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th><code>cmd/docyard/main.go</code></th><td>CLI subcommands (<code>migrate</code>, <code>seed</code>, <code>serve</code>, <code>worker</code>) and graceful shutdown.</td></tr>
+                <tr><th><code>internal/httpapi/router.go</code></th><td><code>chi</code> routes, custom hostname middleware, embedded Studio SPA fallback.</td></tr>
+                <tr><th><code>internal/httpapi/handlers_*.go</code></th><td>Auth, API keys, projects, versions, rollback, editor commit, domains, analytics, docs delivery, Hub SSO.</td></tr>
+                <tr><th><code>internal/auth/auth.go</code></th><td>Argon2id password hashing, session cookies, CSRF validation, Bearer <code>dy_live_</code> API keys.</td></tr>
+                <tr><th><code>internal/db/tenancy.go</code></th><td>Scoped transactions setting <code>app.current_org_id</code> and <code>app.actor_type</code> for RLS.</td></tr>
+                <tr><th><code>internal/gitrepo/gitrepo.go</code></th><td>Bare repo management, path validation, starter templates, commits, binary media, <code>git archive</code> checkout.</td></tr>
+                <tr><th><code>internal/jobs/worker.go</code></th><td>PostgreSQL transactional outbox polling worker and retry backoff.</td></tr>
+                <tr><th><code>internal/builder/runner.go</code></th><td>Sandboxed subprocess wrapper around <code>docyard-builder</code> with timeout and stripped env.</td></tr>
+                <tr><th><code>crates/builder/src/*.rs</code></th><td>Rust compiler: <code>config.rs</code>, <code>mdx.rs</code>, <code>openapi.rs</code>, <code>highlight.rs</code>, <code>render.rs</code>, <code>search.rs</code>.</td></tr>
+                <tr><th><code>branding-pack/README.md</code></th><td>Brand guidelines, colour tokens, clear space, minimum sizes, favicon &amp; social preview assets.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>docyard · Git-native developer documentation platform by Pulsar Softwares</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/PulsarDynamics/docyard" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

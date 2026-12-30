@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>docyard — Brand Presentation</title>
+<style>
+  :root {
+    --bg: light-dark(#FAF9F6, #0D1117);
+    --surface: light-dark(#FFFFFF, #141A22);
+    --border: light-dark(#DDD9CF, #26313E);
+    --ink: light-dark(#0F172A, #F8FAFC);
+    --muted: light-dark(#475569, #94A3B8);
+    --accent: light-dark(#0F766E, #2DD4BF);
+    color-scheme: light dark;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+    line-height: 1.5;
+    padding: 36px 24px 64px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  header img { height: 34px; width: auto; }
+  .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .logo-light { display: none; }
+    .logo-dark { display: block; }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .logo-light { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .logo-dark { display: block; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .logo-light { display: block; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .logo-dark { display: none; }
+  button {
+    font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  h1 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.1; }
+  h2 { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
+  p { color: var(--muted); max-width: 68ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 140px;
+  }
+  .card.on-dark { background: #0D1117; border-color: #212B36; color: #94A3B8; }
+  .card.on-light { background: #FFFFFF; border-color: #E2E8F0; color: #475569; }
+  .card img { max-height: 72px; max-width: 100%; }
+  .meta { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .sheet { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
+  .social { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .social img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <img class="logo-light" src="../lockup/svg/docyard-lockup-color.svg" alt="docyard">
+        <img class="logo-dark" src="../lockup/svg/docyard-lockup-color-dark.svg" alt="docyard">
+      </div>
+      <button type="button" id="theme-btn">Toggle theme</button>
+    </header>
+    <section>
+      <h1>Drydock D · Harbor Teal &amp; Signal Amber</h1>
+      <p style="margin-top:10px">Production identity kit for docyard — flat vector geometry (zero live &lt;text&gt;, gradients, filters, or embedded rasters) designed for crisp reproduction from 16 px browser tabs to wide README headers.</p>
+    </section>
+    <section>
+      <h2>Contact Sheet</h2>
+      <img class="sheet" src="brand-sheet.png" alt="docyard brand identity contact sheet">
+    </section>
+    <section>
+      <h2>Horizontal Lockups</h2>
+      <div class="grid">
+        <div class="card on-light"><img src="../lockup/svg/docyard-lockup-color.svg" alt="color lockup"><span class="meta">docyard-lockup-color.svg</span></div>
+        <div class="card on-dark"><img src="../lockup/svg/docyard-lockup-color-dark.svg" alt="dark lockup"><span class="meta">docyard-lockup-color-dark.svg</span></div>
+        <div class="card on-light"><img src="../lockup/svg/docyard-lockup-color-tile.svg" alt="tile lockup"><span class="meta">docyard-lockup-color-tile.svg</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>Social Previews (1280×640)</h2>
+      <div class="social">
+        <img src="../social/docyard-social-dark.png" alt="docyard dark social preview">
+        <img src="../social/docyard-social-light.png" alt="docyard light social preview">
+      </div>
+    </section>
+  </div>
+  <script>
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const cur = meta.content === 'dark' || (meta.content === 'light dark' && mq.matches) ? 'dark' : 'light';
+      meta.content = cur === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>
