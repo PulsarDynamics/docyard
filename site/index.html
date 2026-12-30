@@ -175,6 +175,54 @@ LIMIT 1;</code></pre>
       </div>
     </section>
 
+    <!-- Live Product Screenshots -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Product Preview</p>
+          <h2>Inside Docyard Studio and compiled docs</h2>
+          <p>Screenshots captured directly from a local build serving the seeded <code>leyra-docs</code> project.</p>
+        </div>
+
+        <div class="tabs">
+          <div class="tablist" focusgroup="tablist nomemory" aria-label="Product screenshots">
+            <button type="button" id="shot-tab-studio" aria-selected="true" focusgroupstart>Studio Editor</button>
+            <button type="button" id="shot-tab-docs" aria-selected="false">Published Docs</button>
+            <button type="button" id="shot-tab-openapi" aria-selected="false">OpenAPI Reference</button>
+          </div>
+
+          <div class="tabpanels">
+            <div role="tabpanel" aria-labelledby="shot-tab-studio" tabindex="0">
+              <div class="tabpanel-inner">
+                <figure class="shot-figure">
+                  <img class="shot-img" src="assets/screenshots/studio-editor.png" alt="Docyard Studio MDX Editor showing the Git repository tree, Markdown/MDX source editor, and live Rust AST preview sanitized via Ammonia for Leyra Developer Docs" width="1440" height="900">
+                  <figcaption class="shot-caption">Studio MDX Editor — bare Git file tree, component inserts, and live sandboxed Rust AST preview (sanitized via Ammonia) with Commit &amp; Deploy.</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="shot-tab-docs" hidden="until-found">
+              <div class="tabpanel-inner">
+                <figure class="shot-figure">
+                  <img class="shot-img" src="assets/screenshots/published-docs.png" alt="Published static documentation portal for Leyra Developer Docs with Callout, CardGroup, sidebar navigation, search, and page outline" width="1440" height="900" loading="lazy">
+                  <figcaption class="shot-caption">Published Docs (<code>/docs/leyra-docs/</code>) — framework-independent static HTML compiled by <code>docyard-builder</code> with Callouts, CardGroups, and Cmd+K search.</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="shot-tab-openapi" hidden="until-found">
+              <div class="tabpanel-inner">
+                <figure class="shot-figure">
+                  <img class="shot-img" src="assets/screenshots/openapi-reference.png" alt="Auto-generated OpenAPI 3.0/3.1 endpoint reference page for GET /v1/workspaces showing authentication, parameters, and response schema" width="1440" height="900" loading="lazy">
+                  <figcaption class="shot-caption">OpenAPI Reference (<code>/api-reference/get-v1-workspaces/</code>) — resolved schemas, auth requirements, query parameters, and response payloads.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2x2 Hairline Capability Grid -->
     <section class="section" id="capabilities">
       <div class="container">

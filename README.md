@@ -12,7 +12,7 @@
 
 # Docyard — Developer Documentation Platform
 
-**Docyard** is Pulsar Softwares' Git-native, self-hostable and Cloud-ready developer documentation platform (Priority #4 in the [Pulsar Product Opportunity Catalogue](../pulsar-products/opportunities/04-developer-documentation/README.md)).
+**Docyard** is Pulsar Softwares' Git-native, self-hostable and Cloud-ready developer documentation platform.
 
 ## Architecture & Stack
 
@@ -20,6 +20,19 @@
 - **Sandboxed Compiler (`Rust`):** `crates/builder` (`docyard-builder`, `pulldown-cmark`, `ammonia` HTML sanitizer, OpenAPI 3.0/3.1 `$ref` resolver with cycle detection, zero-dependency syntax highlighter) emitting framework-independent static HTML, `sitemap.xml`, `llms.txt`, `llms-full.txt`, and search chunks.
 - **Studio Web App (`React 19 + TypeScript + pnpm`):** Embedded SPA (`//go:embed`) with MDX editor + live Rust compiler preview, `docyard.json` navigation & branding editor, deployment logs, 1-click rollback, offline `.zip` export, custom domains, and analytics.
 - **Database (`PostgreSQL 16+`):** Strict multi-tenant isolation (`organization_id` + `ENABLE/FORCE ROW LEVEL SECURITY`), `tsvector` + `pg_trgm` full-text search, and partitioned analytics events.
+
+## Screenshots
+
+Captured from a local build serving the seeded `leyra-docs` project:
+
+### Studio MDX Editor & Live Rust Preview
+![Docyard Studio MDX Editor showing the Git repository tree, MDX source editor, and live Rust AST preview](site/assets/screenshots/studio-editor.png)
+
+### Published Documentation Portal
+![Published static documentation portal for Leyra Developer Docs with Callout, CardGroup, and sidebar navigation](site/assets/screenshots/published-docs.png)
+
+### Auto-Generated OpenAPI 3.0/3.1 Reference
+![Auto-generated OpenAPI endpoint reference page for GET /v1/workspaces](site/assets/screenshots/openapi-reference.png)
 
 ## Quick Start (Local Development)
 

@@ -956,6 +956,31 @@ code, pre, kbd, samp {
   padding-block-start: 1rem;
 }
 
+/* Product screenshot frames (restrained hairline border, zero fake window chrome) */
+.shot-figure {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0D1117;
+}
+
+.shot-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.shot-caption {
+  padding: 0.65rem 0.95rem;
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 /* ==========================================================================
    Forced-Dark Code Surfaces (component-specific-light-dark-theme)
    NO fake macOS traffic-light dots.
